@@ -1,8 +1,8 @@
-# pohyby_uctu
+# Pohyby na účtech
 Semestrální práce OOP: Rozlišení pohybů na příjmy, výdaje a pohyb mezi vlastními účty
 
 Program byl vytvořen pro Python ve verzi 3.14 v rozhraní VS Code. 
-Schéma programu je uvedeno níže na obrázku. Podstata programu leží v importu dat z vícero bankovních účtů, které jsou považovány za "moje účty". Data ve formě jednotlivých transakcí na mých účtech jsou postupně rozřazeny mezi pohyb mezi mými účty, příjem (kladná externí transakce) a výdaj (záporná externí transakce).
+Schéma programu je uvedeno níže na obrázku. Podstata programu leží v importu dat ve formátu .csv z vícero bankovních účtů, které jsou považovány za "moje účty". Data ve formě jednotlivých transakcí na mých účtech jsou postupně rozřazeny mezi pohyb mezi mými účty, příjem (kladná externí transakce) a výdaj (záporná externí transakce).
 Dalším krokem programu je kategorizace výdajů. Ta probíhá ve dvou vlnách. Nejprve je snaha vytřídit co největší počet výdajů podle předdefinovaných klíčových slov nacházejících se v popisu transakce. Nezařazené výdaje je následně možné třídit za pomocí GeminiAI.
 
 Propojení na GeminiAI probíhá pomocí API. K připojení je zapotřebí API klíč. Ten je možné zobrazit, případně vygenerovat na stránce:
@@ -28,3 +28,16 @@ pip install google-genai
 
 Získání klíče
 https://aistudio.google.com/api-keys
+# Schéma programu
+# Stažení knihoven
+Program pracuje s 2 externími knihovnami, které je potřeba mít nainstalovené před spuštěním programu. 
+Obě knihovny jsou instalovány zadáním jednoduchého příkazu do Terminálu.
+
+1) Knihovna pro vytvoření grafů
+příkaz:     pip install matplotlib
+
+2) Knihovna pro napojení na GeminiAPI
+příkaz:     pip install google-genai
+
+# Spuštění programu
+# Alternativa importu dat
