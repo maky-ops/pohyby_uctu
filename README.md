@@ -9,7 +9,12 @@ Propojení na GeminiAI probíhá pomocí API. K připojení je zapotřebí API k
 
 https://aistudio.google.com/api-keys
 
-Nejprve je nutné se přihlásit, získání klíče je zdarma.
+Nejprve je nutné se přihlásit, získání klíče je zdarma. Program vás vyzve k zadání klíče. Po vložení se klíč nezobrazí! Není to chyba, ale bezpečnostní prvek. 
+Po úspěšném zadání klíče je do Gemini AI odeslán prompt vyžadující přesný formát odpovědi. V ideálním případě Gemini AI vrátí doplněné kategorie výdajů. Bohužel časným jevem je error ze strany Gemini AI z důvodu přetížení API. V takovém případě zůstanou výdaje v kategorii "ostatní", program proběhne bez erroru.
+
+Dále jsou seřazeny všechny transakce podle datumu a vypsány v jednotném formátu včetně typu transakce a případně kategorie výdaje. Tento výpis je možné exportovat do souboru .csv. 
+
+Grafickým výstupem programu je sloupcový graf zobrazující příjmy, výdaje a pohyby v jednotlivých měsících a koláčový graf zobrazující hodnotu výdajů v jednotlivých kategoriích.
 
 Pro lepší přehlednost .csv souborů v prostředí VS Code bylo nainstalováno rozšíření Rainbow CSV. 
 
