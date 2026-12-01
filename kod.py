@@ -2,6 +2,7 @@ import csv
 import matplotlib.pyplot as plt
 import json
 from google import genai
+from getpass import getpass
 from abc import ABC, abstractmethod
 from datetime import date, datetime
 from dataclasses import dataclass
@@ -26,7 +27,7 @@ class Transakce:
         )
         return f"{zaklad} | Kategorie: {self.kategorie}" if self.typ == "VÝDAJ" else zaklad
 
-#načtení dat z csv soubroů
+#načtení dat z csv souborů
 class CsvZdrojDat(ABC):
     def __init__(self, cesta_k_souboru: str):
         self.cesta_k_souboru = cesta_k_souboru
@@ -273,9 +274,10 @@ def exportuj_csv(transakce: list[Transakce], cesta_k_souboru: str = "prehled_tra
 
 def main():
     zdroje = [
-        CsobCsvZdroj("data/csob_bezny1.csv"),
-        CsobCsvZdroj("data/csob_sporici1.csv"),
-        MonetaCsvZdroj("data/moneta_bezny1.csv"),
+        CsobCsvZdroj("data/csob_bezny2.csv"),
+        CsobCsvZdroj("data/csob_sporici2.csv"),
+        MonetaCsvZdroj("data/moneta_bezny2.csv"),
+        MonetaCsvZdroj("data/moneta_sporici2.csv")
             ]
 
     roztridene = []
@@ -300,15 +302,18 @@ def main():
         ).strip().lower()
 
         if volba_ai == "a":
-            api_key = input("Zadejte Gemini API klíč: ").strip()
-            print("Odesílám výdaje ke kategorizaci do Gemini AI...")
-            povolene = list(kategorizator.pravidla.keys())
-            ai_kategorizator = GeminiKategorizace(api_key, povolene)
+            api_key = getpass("Zadejte Gemini API klíč (vstup je skrytý): ").strip()
+            if not api_key:
+                print("Nebyl zadán žádný API klíč, AI kategorizace se přeskočí.\n")
+            else:
+                print("Odesílám výdaje ke kategorizaci do Gemini AI...")
+                povolene = list(kategorizator.pravidla.keys())
+                ai_kategorizator = GeminiKategorizace(api_key, povolene)
 
-            nove_kategorie = ai_kategorizator.urci_kategorie_hromadne(ostatni_vydaje)
-            for vydaj, kat in zip(ostatni_vydaje, nove_kategorie):
-                vydaj.kategorie = kat
-            print("Kategorizace pomocí AI dokončena.\n")
+                nove_kategorie = ai_kategorizator.urci_kategorie_hromadne(ostatni_vydaje)
+                for vydaj, kat in zip(ostatni_vydaje, nove_kategorie):
+                    vydaj.kategorie = kat
+                print("Kategorizace pomocí AI dokončena.\n")
 
     for t in roztridene:
         print(t)
