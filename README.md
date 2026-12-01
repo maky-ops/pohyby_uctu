@@ -9,35 +9,68 @@ Propojení na GeminiAI probíhá pomocí API. K připojení je zapotřebí API k
 
 https://aistudio.google.com/api-keys
 
-Nejprve je nutné se přihlásit, získání klíče je zdarma. Program vás vyzve k zadání klíče. Po vložení se klíč nezobrazí! Není to chyba, ale bezpečnostní prvek. 
+Nejprve je nutné se přihlásit, získání klíče je zdarma. Program vás vyzve k zadání klíče. **Po vložení se klíč nezobrazí!** Není to chyba, ale bezpečnostní prvek. 
 Po úspěšném zadání klíče je do Gemini AI odeslán prompt vyžadující přesný formát odpovědi. V ideálním případě Gemini AI vrátí doplněné kategorie výdajů. Bohužel časným jevem je error ze strany Gemini AI z důvodu přetížení API. V takovém případě zůstanou výdaje v kategorii "ostatní", program proběhne bez erroru.
 
 Dále jsou seřazeny všechny transakce podle datumu a vypsány v jednotném formátu včetně typu transakce a případně kategorie výdaje. Tento výpis je možné exportovat do souboru .csv. 
 
 Grafickým výstupem programu je sloupcový graf zobrazující příjmy, výdaje a pohyby v jednotlivých měsících a koláčový graf zobrazující hodnotu výdajů v jednotlivých kategoriích.
 
-Pro lepší přehlednost .csv souborů v prostředí VS Code bylo nainstalováno rozšíření Rainbow CSV. 
-
- -> VS Code -> Extensions -> vyhledat Rainbow CSV -> Nainstalovat
-
-Knihovna pro grafy
-pip install matplotlib
-
-Knihovna na Gemini
-pip install google-genai
-
-Získání klíče
-https://aistudio.google.com/api-keys
-# Schéma programu
-# Stažení knihoven
+### Schéma programu
+![Schéma programu](schema_programu.png)
+## Instalace knihoven
 Program pracuje s 2 externími knihovnami, které je potřeba mít nainstalovené před spuštěním programu. 
 Obě knihovny jsou instalovány zadáním jednoduchého příkazu do Terminálu.
 
-1) Knihovna pro vytvoření grafů
-příkaz:     pip install matplotlib
+1) Knihovna pro vytvoření grafů:
+ ``` bash
+ pip install matplotlib
+ ```
 
 2) Knihovna pro napojení na GeminiAPI
-příkaz:     pip install google-genai
+```bash
+pip install google-genai
+```
 
-# Spuštění programu
-# Alternativa importu dat
+### Instalace rozšíření VS Code
+V rámci instalací doporučuji také instalaci rozšíření Rainbow CSV, které usnadňuje orientaci v .csv souborech v prostředí VS Code. Jedná se pouze o estetický jev, tato část nemá vliv na funkčnost. 
+
+*Otevřít program VS Code -> Extensions -> vyhledat Rainbow CSV -> Nainstalovat*
+
+## Spuštění programu
+Prvním krokem je získání dat. Seznam transakcí ve formátu .csv je možné stáhnout z internetového bankovnictví za libovolné období. Každá banka exportuje data v mírně odlišném formátu, program je připraven pro data od banky Moneta a pro data od banky ČSOB. V případě dat od ČSOB je nutno nejprve ručně umazat záhlaví dat (první řádek).
+
+V počítači je připravena libovolní složka (např.: *pohyby_uctu*), v této složce je uložen `kod.py`, složka s testovacími daty *testovaci_data* a dále je v ní vytvořena složka *data*. Ve složce *data* jsou uloženy reálné stažené .csv soubory. 
+V programu na řádku 267 a dále jsou uvedeny konkrétní zdroje ve formátu:
+`"data/nazev_souboru.csv"`.
+
+Program je tedy nutné v této části přizpůsobit. U testovacích dat vypadá program takto:
+```bash
+zdroje = [
+        CsobCsvZdroj("testovaci_data/csob_bezny.csv"),
+        MonetaCsvZdroj("testovaci_data/moneta_bezny.csv"),
+            ]
+```
+
+V případě reálných dat ve složce *data* může vypadat například takto:
+```bash
+zdroje = [
+        CsobCsvZdroj("data/csob_bezny2.csv"),
+        CsobCsvZdroj("data/csob_sporici2.csv"),
+        MonetaCsvZdroj("data/moneta_bezny2.csv"),
+        MonetaCsvZdroj("data/moneta_sporici2.csv")
+            ]
+```
+Je nutné dávat pozor na uvozující část programu, kde uživatel vybírá, zda se jedná o data od CSOB nebo Monety.
+
+![Struktura složky](struktura_slozky.png)
+
+Pro spuštění se uživatel nachází ve složce, ve které je `kod.py`. Program je spuštěn vložením následujícího příkazu do terminálu:
+```bash
+python kod.py
+```
+Po spuštění je interaguje uživatel s programem v terminálu. Pokud je položena otázka, odpovídá uživatel pouze *a* nebo *n* (a = ano, n = ne). Případně na vyzvání zadá uživatel API klíč.
+
+Program doběhne (aby se tak stalo, musí být zodpovězeny otázky) v moment, kdy jsou zobrazeny výsledné grafy.
+
+## Alternativa importu dat
