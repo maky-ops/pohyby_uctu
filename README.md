@@ -17,7 +17,7 @@ Dále jsou seřazeny všechny transakce podle datumu a vypsány v jednotném for
 Grafickým výstupem programu je sloupcový graf zobrazující příjmy, výdaje a pohyby v jednotlivých měsících a koláčový graf zobrazující hodnotu výdajů v jednotlivých kategoriích.
 
 ### Schéma programu
-![Schéma programu](schema_programu.png)
+![Schéma programu](schema_struktury.png)
 ## Instalace knihoven
 Program pracuje s 2 externími knihovnami, které je potřeba mít nainstalovené před spuštěním programu. 
 Obě knihovny jsou instalovány zadáním jednoduchého příkazu do Terminálu.
@@ -74,3 +74,5 @@ Po spuštění je interaguje uživatel s programem v terminálu. Pokud je polož
 Program doběhne (aby se tak stalo, musí být zodpovězeny otázky) v moment, kdy jsou zobrazeny výsledné grafy.
 
 ## Alternativa importu dat
+Program aktuálně využívá načtení dat ze souboru, které si sám uživatel musí nechat vygenerovat, stáhnout a načíst do programu. Alternativní možností, která by tento proces urychlovala, je užití API. Banka zpřístupňuje......
+potřeba schválení ČNB...
